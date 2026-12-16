@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GIA — Recherche documentaire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="wordmark" href="/" aria-label="Accueil GIA">
+        <span class="wordmark-mark">GIA</span>
+        <span class="wordmark-sub">Support documentaire</span>
+      </a>
+      <a class="document-link" href="/document.pdf" target="_blank" rel="noreferrer">
+        Ouvrir le support
+        <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main class="workspace">
+      <section class="conversation" aria-labelledby="page-title">
+        <div class="conversation-heading">
+          <p class="edition">Support GIA · Formation 2026</p>
+          <h1 id="page-title">Posez une question au programme.</h1>
+        </div>
+
+        <div id="messages" class="messages" aria-live="polite">
+          <article class="message assistant initial-message">
+            <p>
+              Interrogez le support GIA en français. Chaque réponse est reliée
+              aux passages et aux pages qui l’étayent.
+            </p>
+          </article>
+        </div>
+
+        <form id="chat-form" class="composer">
+          <label for="question">Votre question</label>
+          <div class="composer-row">
+            <textarea id="question" name="question" rows="2"
+              placeholder="Exemple : Quels enjeux éthiques sont abordés ?"
+              maxlength="2000" required></textarea>
+            <button type="submit" aria-label="Envoyer la question">
+              <span>Envoyer</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="evidence" aria-labelledby="evidence-title">
+        <div class="evidence-heading">
+          <h2 id="evidence-title">Extraits retrouvés</h2>
+          <span id="evidence-count">0 page</span>
+        </div>
+        <div id="evidence-list" class="evidence-list">
+          <p class="empty-evidence">
+            Les passages utilisés apparaîtront ici avec leur référence.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <script>
+      window.GIA_AI_CONFIGURED = {{ ai_configured | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
